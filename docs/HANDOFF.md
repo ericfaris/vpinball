@@ -46,6 +46,14 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Settings live per version in `%APPDATA%\VPinballX\10.9` (imported from 10.8 on first run). ROMs/NVRAM/altsound: the PinMAME
   plugin falls back to the registered VPinMAME (`VisualPinball\VPinMAME`), so 10.8 and 10.9 share NVRAM and high scores.
 - 10.9 bundles PinMAME, B2S and PUP as plugins; the cab's COM-based DOF/B2S/DMD route may need rework.
+- Pointed at the 10.8 environment (2026-12-12), in `%APPDATA%\VPinballX\10.9\VPinballX.ini` (backup `VPinballX.ini.pre-edit.bak`;
+  the ini was created by running `VPinballX_BGFX64.exe -v`, which imported 10.8's settings and texture caches):
+  `[Frontend] TableFolders = C:\vPinball\VisualPinball\Tables`, `[Plugin.AltSound] Folder = ...\VPinMAME\altsound`,
+  `[Plugin.PUP] PUPFolder = C:\vPinball\PinUPSystem`. PinMAME is deliberately left unset: it follows the registered VPinMAME and its
+  `HKCU\Software\Freeware\Visual PinMame\globals` folders (all in `VisualPinball\VPinMame`), so ROMs/NVRAM/cfg/hi are shared.
+  Junctions `VisualPinball-10.9\Music` and `\User` -> the 10.8 folders (10.9's legacy-layout fallback). Delete a junction with
+  `rmdir` (no /s), never a recursive delete. Backglasses (`.directb2s`) sit beside the tables, so B2S finds them.
+- Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
 ## Open items (priority order)
 0. User to run the 10.9 tile at the cab, finish the wizard, then play one table; report what is wrong (displays, buttons,
