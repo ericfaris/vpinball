@@ -1,7 +1,7 @@
 # vpinball handoff (Faris Pin cab: tables, ROMs, altsound)
 
 This repo is only a working directory; it holds no code. The real work lives elsewhere (see Where things live).
-Last updated 2026-11-04.
+Last updated 2026-12-12.
 
 ## What this is
 Day-to-day care of the Faris Pin virtual pinball cab (`eric@100.88.10.29`, Tailscale `vpinball`, cmd.exe shell):
@@ -12,6 +12,8 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - `~/.claude/skills/vpin-tables/`: `SKILL.md`, `tablesync.py` (runs ON the cab), `recorder.py`, `test_tablesync.py`,
   `LESSONS.md`, `TODO.md`. Repo `~/.claude` -> `ericfaris/claude`, main.
 - `~/.claude/skills/vpin/`: cab reference skill.
+- `apps/vpx109/app.json` (this repo): the launchpin tile for VPX 10.9; tested by `tests/test_app_manifest.py`
+  (run with launchpin's venv: `~/projects/launchpin/.venv/bin/python -m pytest -q tests`).
 - `~/projects/launchpin`: the launcher (kill list for Popper leftovers lives in `launchpin/launcher.py`).
 - Uncommitted and not mine: `~/.claude/settings.json` model switch `opus` -> `sonnet`. User said to leave it.
 
@@ -34,7 +36,20 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - `sfight2.zip` ROM was missing on the cab; copied from local Downloads to `VPinMAME\roms` (626 KB, 6 files).
 - Launcher deployed with `PinUpDisplay*` + `PinUpDOF.exe` in the Popper-leftover kill list (launchpin `d8bf8f3`).
 
+## VPX 10.9 (beta) as a sibling of 10.8 (2026-12-12)
+- Installed at `C:\vPinball\VisualPinball-10.9` (release v10.9.0-7328-01908a0fb, "Beta 2", standalone BGFX x64 zip, no
+  Win32 editor; exe `VPinballX_BGFX64.exe`, a name no 10.8 exe shares). 10.8 and Popper are untouched.
+- Launched from launchpin, not Popper: program app `C:\launchpin\apps\vpx109\app.json` (source in this repo), tile
+  "Visual Pinball 10.9" in Games, `lights.doflinx: keep`, no args = 10.9's own mini frontend. Hold-Exit kills it by exe.
+- Never run: first launch, the startup wizard (displays, rotated 4K playfield, backglass, input, nudge), `Frontend.TableFolders`
+  (set to `C:\vPinball\VisualPinball\Tables` to share the tables), DOF, backglass, DMD. The user must do the wizard at the cab.
+- Settings live per version in `%APPDATA%\VPinballX\10.9` (imported from 10.8 on first run). ROMs/NVRAM/altsound: the PinMAME
+  plugin falls back to the registered VPinMAME (`VisualPinball\VPinMAME`), so 10.8 and 10.9 share NVRAM and high scores.
+- 10.9 bundles PinMAME, B2S and PUP as plugins; the cab's COM-based DOF/B2S/DMD route may need rework.
+
 ## Open items (priority order)
+0. User to run the 10.9 tile at the cab, finish the wizard, then play one table; report what is wrong (displays, buttons,
+   DOF, backglass, DMD, music). Removing it = delete the tile folder and `VisualPinball-10.9`.
 1. User to test: Goldeneye and Street Fighter II should now play altsound; SF2 should now run with the ROM present.
    If altsound still doesn't play, read `Tables\altsound.log` on the cab.
 2. User to confirm the Popper-exit fix: after exiting a table, `tasklist` should show no PinUp* except PinVol-unrelated
