@@ -93,7 +93,8 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - 10.9 beta 2 reference: docs at https://github.com/vpinball/vpinball/tree/v10.9.0-7328-01908a0fb/docs (Frontend.md = settings, media, themes, jukebox;
   FileLayout.md = file search order; Command Line.md; Latency.md; Upgrading Table 10.9.0.md). Frontend.TableAudio and LaunchAudio default ON (so copied
   (Audio)/(AudioLaunch) files play without a setting change); jukebox mode starts after Frontend.JukeboxIdleDelay=120 s idle and cycles random tables with media.
-- Open: some tables show the AC/DC video in the wheel view. 24 tables have no (Playfield)/(Backglass) video. Suspected stale-video bug (not in the docs); unconfirmed which tables.
+- Captured with 10.9's `-CaptureAttract` (2026-12-13, via scheduled task `lp-capture` running `C:\temp\cap.ps1`, ~2 min/table): 23 playfield + 13 backglass `.f4v` into `Tables\medias\` for every table that lacked one (playfield 1080x1920 cabinet view, 600 frames max, veryfast). Every table now has a playfield video. Tables with no backglass render nothing there (physics/calibration tests, Batman BW Mod). A 10-minute kill left 10.7 GB of `.qoi` frames: set `workDir`, give the process a long timeout (>=25 min), and never kill it mid-encode.
+- Open: whether the AC/DC video still shows on tables after the capture (unverified; user to check).
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
 ## Open items (priority order)

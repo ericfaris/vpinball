@@ -15,3 +15,8 @@
   motion blur/sync first, then measure, then VRAM/resolution (AO, reflections and FXAA changes alone did not fix it).
 - "No sound" was the cab muted by the Front Row app, not 10.9: ask about the obvious state before reading logs.
 - Gotcha: scratch files written with a relative path landed in the repo (shell cwd resets between calls); `git add -A` committed them. Use absolute paths.
+
+## 2026-12-13: 10.9 media capture from SSH
+- `-CaptureAttract <spec.json>` works headless from an interactive scheduled task (SSH is session 0). 4K playfield takes >10 min (capture + encode on the i5-3570); 1080x1920, `veryfast`, `maxFrames 600` takes ~2 min. Killing it mid-encode leaves thousands of `.qoi` frames beside the output; set `workDir`, not the medias folder.
+- A wildcard like `(Playfield) <name>.*` also matches temp leftovers (`.capturetmp.f4v`, `_00001.qoi`): filter by real media extensions when asking "does this table have a video".
+- I misreported a table as pending because I read the monitor events instead of the log; check the log before correcting the user.
