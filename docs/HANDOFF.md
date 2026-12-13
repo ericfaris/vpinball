@@ -86,6 +86,9 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
   untouched). No Popper wheel for: Batman (Data East) x2, JP's physics/elasticity tests, Nudge Test, Screen Size Calibration, Watchmen, World Cup Soccer VPW v1.5.
   New tables installed via vpin-tables do NOT get a 10.9 wheel automatically (copy it by hand or extend the skill). Other Popper media map the
   same way: PlayField->(Playfield), BackGlass->(Backglass), Topper->(Topper), GameHelp->(GameHelp) (rules cards), GameInfo->(GameInfo), Loading->(Loading), Audio->(Audio), AudioLaunch->(AudioLaunch).
+- Medias beyond wheels (2026-12-12): also copied Popper Playfield (86 tables), Backglass (90), GameHelp (77), GameInfo (73), Audio (75), AudioLaunch (21)
+  into `Tables\medias\` (531 files, 1.4 GB total). Not mirrored: DMD, Menu, Other1/2 (no 10.9 type); Topper and Loading have nothing usable in Popper.
+  The `vpin-tables` skill now mirrors Popper media into `medias` after every `apply`/`wheel`; `tablesync.py medias` re-syncs on demand (never overwrites).
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
 ## Open items (priority order)
