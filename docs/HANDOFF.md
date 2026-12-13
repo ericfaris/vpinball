@@ -81,6 +81,11 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
   Step 2 (still sluggish after step 1): `DynamicAO=0`, `SSRefl=0`, `FXAA=1`, `ShowFPS=1` (backup `VPinballX.ini.pre-perf2.bak`); set `ShowFPS=0` when done.
   Step 3: Street Fighter II (654 MB table) was the sluggish one (Batman 66 fine): sampled GPU 97% busy, 5.7 of 6 GB VRAM, CPU 14% (i5-3570, GTX 1660 Ti 6 GB) = GPU/VRAM bound. Set `CompressTextures=1`, `AAFactor=0.75` (backup `VPinballX.ini.pre-perf3.bak`).
   Sampler: scheduled task `lp-sample` (C:\Users\Eric\sample.ps1) writes `C:\temp\vpx-sample.csv` (CPU, GPU, VRAM, 10.9 process) while a table runs.
+- Wheel art (2026-12-12): 10.9 reads `(Wheel) <table basename>.<png|apng|webp|jpg>` from a `medias` folder beside the tables. Copied Popper's
+  `POPMedia\Visual Pinball X\Wheel\<basename>.*` (same names as the .vpx files) into `Tables\medias\` for 100 of 109 tables (copies, Popper
+  untouched). No Popper wheel for: Batman (Data East) x2, JP's physics/elasticity tests, Nudge Test, Screen Size Calibration, Watchmen, World Cup Soccer VPW v1.5.
+  New tables installed via vpin-tables do NOT get a 10.9 wheel automatically (copy it by hand or extend the skill). Other Popper media map the
+  same way: PlayField->(Playfield), BackGlass->(Backglass), Topper->(Topper), GameHelp->(GameHelp) (rules cards), GameInfo->(GameInfo), Loading->(Loading), Audio->(Audio), AudioLaunch->(AudioLaunch).
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
 ## Open items (priority order)
