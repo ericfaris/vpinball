@@ -53,6 +53,12 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
   `HKCU\Software\Freeware\Visual PinMame\globals` folders (all in `VisualPinball\VPinMame`), so ROMs/NVRAM/cfg/hi are shared.
   Junctions `VisualPinball-10.9\Music` and `\User` -> the 10.8 folders (10.9's legacy-layout fallback). Delete a junction with
   `rmdir` (no /s), never a recursive delete. Backglasses (`.directb2s`) sit beside the tables, so B2S finds them.
+- Input (2026-12-12): 10.9 does NOT migrate 10.8 inputs (its changelog says to redefine them). The cab's Pinscape reports only 3 axes, and 10.9
+  applies its Pinscape defaults only to boards with 6+ axes, so plunger/nudge got no mapping. Written by hand into `[Input]`
+  (backup `VPinballX.ini.pre-input.bak`): keyboard `Mapping.*` = `Key;<SDL scancode>` (LShift 225, RShift 229, LCtrl 224, RCtrl 228,
+  Enter 40, '1' 30, Esc 41 + Q 20 for exit, Credit1/2 = '4'/'5', Z/'/'/Space nudges, KP+/KP- volume), plunger =
+  `Mapping.Plunger0.Position` Pinscape axis 514 (axis 3 of 10.8), nudge = `Mapping.Nudge0` type 2 (cabinet sensor), AccX 512, AccY 513, scale 9.80665.
+  Pinscape joystick buttons from 10.8 (`joy*key`) are not mapped: the cab's buttons are keyboard keys. Not yet tested by the user.
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
 ## Open items (priority order)
