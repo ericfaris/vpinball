@@ -89,6 +89,7 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Medias beyond wheels (2026-12-12): also copied Popper Playfield (86 tables), Backglass (90), GameHelp (77), GameInfo (73), Audio (75), AudioLaunch (21)
   into `Tables\medias\` (531 files, 1.4 GB total). Not mirrored: DMD, Menu, Other1/2 (no 10.9 type); Topper and Loading have nothing usable in Popper.
   The `vpin-tables` skill now mirrors Popper media into `medias` after every `apply`/`wheel`; `tablesync.py medias` re-syncs on demand (never overwrites).
+- Upstream docs summary: `docs/VPX-10.9-BETA2-REFERENCE.md` (index, file search order, frontend media/capture/themes, settings).
 - 10.9 beta 2 reference: docs at https://github.com/vpinball/vpinball/tree/v10.9.0-7328-01908a0fb/docs (Frontend.md = settings, media, themes, jukebox;
   FileLayout.md = file search order; Command Line.md; Latency.md; Upgrading Table 10.9.0.md). Frontend.TableAudio and LaunchAudio default ON (so copied
   (Audio)/(AudioLaunch) files play without a setting change); jukebox mode starts after Frontend.JukeboxIdleDelay=120 s idle and cycles random tables with media.
