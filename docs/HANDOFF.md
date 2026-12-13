@@ -75,6 +75,9 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Focus (2026-12-12): the wheel ignored the flippers because 10.9's window never got keyboard focus (no "Playfield window gained focus" in
   `vpinball.log`; launchpin starts programs from a background process). The tile now runs `apps\vpx109\run.cmd`, which starts 10.9 and
   `focus.ps1` (brings the window to the foreground). `lp-shot` also steals focus, so don't judge input right after a screenshot.
+- Performance (2026-12-12): the table felt sluggish with a trailing ball (log: input latency fine). Set `[Player] SyncMode = 3` (frame pacing, 10.9's
+  recommendation) and `ForceMotionBlurOff = 1` (backup `VPinballX.ini.pre-perf.bak`). If still slow: GTX 1660 Ti at 3840x2160 with FXAA=3,
+  DynamicAO=1, SSRefl=1, PFReflection=5; turn off DynamicAO/SSRefl and lower FXAA next. Sound was silent only because the cab was muted (Front Row).
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
 ## Open items (priority order)
