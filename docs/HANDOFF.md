@@ -59,6 +59,13 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
   Enter 40, '1' 30, Esc 41 + Q 20 for exit, Credit1/2 = '4'/'5', Z/'/'/Space nudges, KP+/KP- volume), plunger =
   `Mapping.Plunger0.Position` Pinscape axis 514 (axis 3 of 10.8), nudge = `Mapping.Nudge0` type 2 (cabinet sensor), AccX 512, AccY 513, scale 9.80665.
   Pinscape joystick buttons from 10.8 (`joy*key`) are not mapped: the cab's buttons are keyboard keys. Not yet tested by the user.
+- Plugins (2026-12-12), `[Plugin.*]` in the 10.9 ini (backup `VPinballX.ini.pre-plugins.bak`): 10.8's external pieces map to 10.9 plugins:
+  VPinMAME -> PinMAME (registry fallback, nothing set); DmdDevice.ini pindmd3/COM4 -> `DMDUtil PinDMD3=1, PinDMD3Device=COM4`;
+  altcolor (`.pal/.vni` and `.cRZ/.cROMc`) -> `Serum.SerumPath` and `VNI.VniPath` = `VPinMAME\altcolor`; altsound -> `AltSound.Folder`;
+  PinUpPlayer -> `PUP.PUPFolder`; B2S server -> B2S plugin (backglass on ZOWIE LCD at 3840,0, set by the wizard); DirectOutput ->
+  `DOF.DOFPath = C:\DirectOutput` plus junction `C:\DirectOutput\directoutputconfig` -> `Config` (libdof wants that folder name).
+  Not verified: libdof driving the Teensy strips (COM5) and the Pinscape outputs, DOF contention with DOFLinx, the pinDMD3 port shared with launchpin.
+  To back out one: set `Enable = 0` in its `[Plugin.X]`, or restore the `.bak`.
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
 ## Open items (priority order)
