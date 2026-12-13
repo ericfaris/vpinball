@@ -16,7 +16,11 @@ def test_manifest_is_a_program_with_its_own_exe():
     m = json.loads(MANIFEST.read_text())
     assert m["kind"] == "program" and m["id"] == "vpx109"
     assert m["exe"].lower() not in LEGACY_EXES          # taskkill /im must not hit Popper's 10.8
-    assert Path(m["command"][0].replace("\\", "/")).name == m["exe"]
+    assert m["command"][-1].replace("\\", "/").endswith("apps/vpx109/run.cmd")
+    run = (ROOT / "apps" / "vpx109" / "run.cmd").read_text()
+    assert m["exe"] in run and "VisualPinball-10.9" in run and "focus.ps1" in run
+    assert "VisualPinball\\" not in run.replace("VisualPinball-10.9", "")   # never starts the 10.8 folder
+    assert (ROOT / "apps" / "vpx109" / "focus.ps1").read_text().count("VPinballX_BGFX64") >= 1
     assert "VisualPinball-10.9" in m["cwd"]              # the sibling folder, never the 10.8 one
 
 

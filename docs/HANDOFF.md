@@ -70,6 +70,11 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
   (`vpinball.log`: "UI rotation 270"), but 10.9's wheel/setup UI ran in its default view ("UI rotation 0"). Tried
   `[TableOverride] ViewCabRotation = 270` (backup `VPinballX.ini.pre-rotation.bak`). If the wheel is still landscape, the frontend's view
   does not use TableOverride: look at `LiveUI::NewFrame` "UI rotation" log lines and FrontendUI's view setup. Do NOT rotate the Windows display (breaks launchpin/Popper).
+- Plugin enable (2026-12-12): DMDUtil and DOF are OFF by default in 10.9 ("found but is disabled" in the log), so their settings did nothing
+  until `[Plugin.DMDUtil] Enable = 1` and `[Plugin.DOF] Enable = 1` were set (backup `VPinballX.ini.pre-enable.bak`).
+- Focus (2026-12-12): the wheel ignored the flippers because 10.9's window never got keyboard focus (no "Playfield window gained focus" in
+  `vpinball.log`; launchpin starts programs from a background process). The tile now runs `apps\vpx109\run.cmd`, which starts 10.9 and
+  `focus.ps1` (brings the window to the foreground). `lp-shot` also steals focus, so don't judge input right after a screenshot.
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
 ## Open items (priority order)

@@ -1,10 +1,16 @@
 {
   "id": "vpx109",
   "name": "Visual Pinball 10.9",
-  "sub": "VPX 10.9 beta · standalone player and table wheel",
+  "sub": "VPX 10.9 beta \u00b7 standalone player and table wheel",
   "kind": "program",
-  "command": ["C:\\vPinball\\VisualPinball-10.9\\VPinballX_BGFX64.exe"],
+  "command": [
+    "cmd",
+    "/c",
+    "C:\\launchpin\\apps\\vpx109\\run.cmd"
+  ],
   "cwd": "C:\\vPinball\\VisualPinball-10.9",
   "exe": "VPinballX_BGFX64.exe",
-  "lights": {"doflinx": "keep"}
+  "lights": {
+    "doflinx": "keep"
+  }
 }
