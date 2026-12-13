@@ -1,0 +1,14 @@
+# Lessons
+
+## 2026-12-12: VPX 10.9 beta beside 10.8, run from launchpin (not Popper)
+- 10.9 is a sibling install (`C:\vPinball\VisualPinball-10.9`, exe `VPinballX_BGFX64.exe`), a launchpin `program` app (`apps/vpx109`). Settings
+  live per version in `%APPDATA%\VPinballX\10.9`; running `-v` once creates the ini by importing 10.8's. Edit it only while 10.9 is closed.
+- 10.8's externals map to 10.9 plugins, which are OFF by default for DMDUtil and DOF ("found but is disabled" in `vpinball.log`): set `Enable = 1`.
+- 10.9 does not migrate inputs; mappings are `Key;<SDL scancode>` and Pinscape axes are only auto-mapped with 6+ axes (the cab reports 3).
+- A program started by launchpin (background process) gets no keyboard focus: the taskbar shows and buttons do nothing. `run.cmd` + `focus.ps1` fix it.
+  `lp-shot` also steals focus, so don't judge input right after a screenshot.
+- Wheel/setup UI rotation follows the view setup; `[TableOverride] ViewCabRotation = 270` rotated it. Don't rotate the Windows display.
+- Sluggish = measure first: a sampler (CPU/GPU/VRAM via nvidia-smi) showed GPU 97% and 5.7/6 GB VRAM on the 654 MB Street Fighter II table.
+  `CompressTextures=1` + `AAFactor=0.75` fixed it. Log "flip latency" lines rule input lag in or out.
+- "No sound" was the cab muted by the Front Row app, not 10.9: ask about the obvious state before reading logs.
+- Gotcha: scratch files written with a relative path landed in the repo (shell cwd resets between calls); `git add -A` committed them. Use absolute paths.
