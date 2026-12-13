@@ -78,7 +78,7 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Performance (2026-12-12): the table felt sluggish with a trailing ball (log: input latency fine). Set `[Player] SyncMode = 3` (frame pacing, 10.9's
   recommendation) and `ForceMotionBlurOff = 1` (backup `VPinballX.ini.pre-perf.bak`). If still slow: GTX 1660 Ti at 3840x2160 with FXAA=3,
   DynamicAO=1, SSRefl=1, PFReflection=5; turn off DynamicAO/SSRefl and lower FXAA next. Sound was silent only because the cab was muted (Front Row).
-  Step 2 (still sluggish after step 1): `DynamicAO=0`, `SSRefl=0`, `FXAA=1`, `ShowFPS=1` (backup `VPinballX.ini.pre-perf2.bak`); set `ShowFPS=0` when done.
+  Step 2 (still sluggish after step 1): `DynamicAO=0`, `SSRefl=0`, `FXAA=1`, `ShowFPS=1` (backup `VPinballX.ini.pre-perf2.bak`); `ShowFPS` turned back off (2026-12-13).
   Step 3: Street Fighter II (654 MB table) was the sluggish one (Batman 66 fine): sampled GPU 97% busy, 5.7 of 6 GB VRAM, CPU 14% (i5-3570, GTX 1660 Ti 6 GB) = GPU/VRAM bound. Set `CompressTextures=1`, `AAFactor=0.75` (backup `VPinballX.ini.pre-perf3.bak`).
   Sampler: scheduled task `lp-sample` (C:\Users\Eric\sample.ps1) writes `C:\temp\vpx-sample.csv` (CPU, GPU, VRAM, 10.9 process) while a table runs.
 - Wheel art (2026-12-12): 10.9 reads `(Wheel) <table basename>.<png|apng|webp|jpg>` from a `medias` folder beside the tables. Copied Popper's
