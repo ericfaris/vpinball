@@ -66,6 +66,10 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
   `DOF.DOFPath = C:\DirectOutput` plus junction `C:\DirectOutput\directoutputconfig` -> `Config` (libdof wants that folder name).
   Not verified: libdof driving the Teensy strips (COM5) and the Pinscape outputs, DOF contention with DOFLinx, the pinDMD3 port shared with launchpin.
   To back out one: set `Enable = 0` in its `[Plugin.X]`, or restore the `.bak`.
+- Rotation (2026-12-12): the playfield display is landscape in Windows (launchpin rotates its own pages); tables rotate via their cabinet view
+  (`vpinball.log`: "UI rotation 270"), but 10.9's wheel/setup UI ran in its default view ("UI rotation 0"). Tried
+  `[TableOverride] ViewCabRotation = 270` (backup `VPinballX.ini.pre-rotation.bak`). If the wheel is still landscape, the frontend's view
+  does not use TableOverride: look at `LiveUI::NewFrame` "UI rotation" log lines and FrontendUI's view setup. Do NOT rotate the Windows display (breaks launchpin/Popper).
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
 ## Open items (priority order)
