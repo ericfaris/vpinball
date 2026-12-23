@@ -1,7 +1,7 @@
 # vpinball handoff (Faris Pin cab: tables, ROMs, altsound)
 
 This repo is only a working directory; it holds no code. The real work lives elsewhere (see Where things live).
-Last updated 2026-12-12.
+Last updated 2026-12-22.
 
 ## What this is
 Day-to-day care of the Faris Pin virtual pinball cab (`eric@100.88.10.29`, Tailscale `vpinball`, cmd.exe shell):
@@ -37,8 +37,13 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Launcher deployed with `PinUpDisplay*` + `PinUpDOF.exe` in the Popper-leftover kill list (launchpin `d8bf8f3`).
 
 ## VPX 10.9 (beta) as a sibling of 10.8 (2026-12-12)
-- Installed at `C:\vPinball\VisualPinball-10.9` (release v10.9.0-7328-01908a0fb, "Beta 2", standalone BGFX x64 zip, no
-  Win32 editor; exe `VPinballX_BGFX64.exe`, a name no 10.8 exe shares). 10.8 and Popper are untouched.
+- Installed at `C:\vPinball\VisualPinball-10.9`: **RC2** (v10.9.0-7468-24fe1d6c7, swapped in 2026-12-22; standalone BGFX x64 zip, no
+  Win32 editor; exe `VPinballX_BGFX64.exe`, a name no 10.8 exe shares). 10.8 and Popper are untouched. Only `-v` has been run on RC2: not yet launched.
+  Previous Beta 2 is kept in `VisualPinball-10.9-beta2` (junctions removed); ini backup `VPinballX.ini.pre-rc2.bak`. Roll back: rmdir the two
+  junctions in `VisualPinball-10.9` (no /s), rename the folders, `mklink /J` `Music` and `User` again, restore the ini.
+- Upgrading: download the `VPinballX-<ver>-windows-x64-Release.zip` asset, check its sha256 against GitHub's digest, extract beside the old
+  folder, swap names, recreate the two junctions, run `-v`. The `Plunger0`/`Nudge0` ini keys are unchanged in RC2 (only on-screen numbering is 1-based).
+  RC2 removed `[Input] RawKeyboard`.
 - Launched from launchpin, not Popper: program app `C:\launchpin\apps\vpx109\app.json` (source in this repo), tile
   "Visual Pinball 10.9" in Games, `lights.doflinx: keep`, no args = 10.9's own mini frontend. Hold-Exit kills it by exe.
 - Never run: first launch, the startup wizard (displays, rotated 4K playfield, backglass, input, nudge), `Frontend.TableFolders`
