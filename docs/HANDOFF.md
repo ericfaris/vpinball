@@ -38,7 +38,7 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 
 ## VPX 10.9 (beta) as a sibling of 10.8 (2026-12-12)
 - Installed at `C:\vPinball\VisualPinball-10.9`: **RC2** (v10.9.0-7468-24fe1d6c7, swapped in 2026-12-22; standalone BGFX x64 zip, no
-  Win32 editor; exe `VPinballX_BGFX64.exe`, a name no 10.8 exe shares). 10.8 and Popper are untouched. Only `-v` has been run on RC2: not yet launched.
+  Win32 editor; exe `VPinballX_BGFX64.exe`, a name no 10.8 exe shares). 10.8 and Popper are untouched. Launched 2026-12-22: wheel renders rotated with backglass; buttons, plunger, nudge, sound, DOF and SF2 performance not yet checked by the user.
   Previous Beta 2 is kept in `VisualPinball-10.9-beta2` (junctions removed); ini backup `VPinballX.ini.pre-rc2.bak`. Roll back: rmdir the two
   junctions in `VisualPinball-10.9` (no /s), rename the folders, `mklink /J` `Music` and `User` again, restore the ini.
 - Upgrading: download the `VPinballX-<ver>-windows-x64-Release.zip` asset, check its sha256 against GitHub's digest, extract beside the old
