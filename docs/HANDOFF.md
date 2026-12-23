@@ -1,7 +1,7 @@
 # vpinball handoff (Faris Pin cab: tables, ROMs, altsound)
 
 This repo is only a working directory; it holds no code. The real work lives elsewhere (see Where things live).
-Last updated 2026-12-22.
+Last updated 2026-12-23.
 
 ## What this is
 Day-to-day care of the Faris Pin virtual pinball cab (`eric@100.88.10.29`, Tailscale `vpinball`, cmd.exe shell):
@@ -37,10 +37,14 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Launcher deployed with `PinUpDisplay*` + `PinUpDOF.exe` in the Popper-leftover kill list (launchpin `d8bf8f3`).
 
 ## VPX 10.9 (beta) as a sibling of 10.8 (2026-12-12)
-- Installed at `C:\vPinball\VisualPinball-10.9`: **RC2** (v10.9.0-7468-24fe1d6c7, swapped in 2026-12-22; standalone BGFX x64 zip, no
-  Win32 editor; exe `VPinballX_BGFX64.exe`, a name no 10.8 exe shares). 10.8 and Popper are untouched. Launched 2026-12-22: wheel renders rotated with backglass; buttons, plunger, nudge, sound, DOF and SF2 performance not yet checked by the user.
-  Previous Beta 2 is kept in `VisualPinball-10.9-beta2` (junctions removed); ini backup `VPinballX.ini.pre-rc2.bak`. Roll back: rmdir the two
-  junctions in `VisualPinball-10.9` (no /s), rename the folders, `mklink /J` `Music` and `User` again, restore the ini.
+- Installed at `C:\vPinball\VisualPinball-10.9`: **RC3** (v10.9.0-7477-001ea6b4f, swapped in 2026-12-23, `-v` confirmed; standalone BGFX x64 zip, no
+  Win32 editor; exe `VPinballX_BGFX64.exe`, a name no 10.8 exe shares). 10.8 and Popper are untouched. RC3 not yet launched by the user.
+  RC2 (launched 2026-12-22: wheel renders rotated with backglass; buttons, plunger, nudge, sound, DOF and SF2 performance not yet checked)
+  is kept in `VisualPinball-10.9-rc2`, Beta 2 in `VisualPinball-10.9-beta2` (junctions removed from both); ini backup
+  `VPinballX.ini.pre-rc3.bak`. Roll back: rmdir the two junctions in `VisualPinball-10.9` (no /s), rename the folders, `mklink /J`
+  `Music` and `User` again, restore the ini.
+- RC3 changes that matter here: AltSound and PUP stop when the game pauses or loses focus; scrambled PUP text fixed; the buy-in
+  input is now "Extra Ball / Buy-In", default key `2` (was `B`).
 - Upgrading: download the `VPinballX-<ver>-windows-x64-Release.zip` asset, check its sha256 against GitHub's digest, extract beside the old
   folder, swap names, recreate the two junctions, run `-v`. The `Plunger0`/`Nudge0` ini keys are unchanged in RC2 (only on-screen numbering is 1-based).
   RC2 removed `[Input] RawKeyboard`.
