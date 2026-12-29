@@ -118,9 +118,9 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - In `VisualPinball\Tables`, each `... VPMU.vpx` with `.ini` (LCD fullscreen on the backglass, PuP off) and `.nix`: Iron Maiden LE, Batman 66 LE, Elvira House of
   Horrors LE, King Kong Premium, Godzilla LE, Mandalorian LE, Foo Fighters LE. Free Play is on. `.vbs` beside Iron Maiden, Batman and Mandalorian
   (gear/shaker events muted) and Godzilla (its DOF name pointed away from the 1998 Sega game). Originals are kept unchanged.
-- Measured on RC5 (2026-12-29, up to 17:30): Elvira, Godzilla and Iron Maiden 100% game speed and 59-60 fps, clean logs and exits. Foo Fighters 100%
-  (fps on RC5 not read yet; 59 on RC3). Batman was being tested; Mandalorian only on RC3 so far (100%, 60 fps).
-  **King Kong is not smooth yet:** 100% game speed but 56-60 fps, GPU up to 88%, even with its Refraction Probe lowered from 3 to 2.
+- Measured on RC5 (2026-12-29): all seven at 100% game speed and 59-60 fps, clean exits, no errors (Mandalorian's log has harmless picture-size warnings).
+  King Kong needs its own lighter settings for that: `PFReflection = 3`, `AAFactor = 0.6` (`[Player]`) and `Refraction_Probe_Setting = 1` in its `.ini`.
+  Without the `AAFactor` change it drew 53-60 fps (GPU up to 89%); with it 59-60 fps (GPU up to 65%). Reflections and refraction barely mattered.
 - **DOF:** rows for `ehoh_113h`, `kkong_103h`, `godzilla_117h`, `ff_106h` added to `C:\DirectOutput\Config\directoutputconfig51.ini` and `30.ini` by the skill's
   `dof_rows.py` (backups `*.pre-spike2.bak`). A DOF Config Tool update removes them: run it again.
 - Foo Fighters' plunger pulls back slowly: the plunger button needs about 4 s, or use the action button.
@@ -133,19 +133,13 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - The originals of Iron Maiden, Batman, Godzilla and Foo Fighters are on the wheel too; the ones to play end in `VPMU`. Offered to move the original Godzilla and
   Foo Fighters off the wheel; no answer yet.
 
-### Left running on the cab at 17:30 on 2026-12-29 (check how it ended first)
-Three chained jobs run from the session that wrote this, and stop if someone starts playing. They die with that session. Order:
-1. RC5 retest of all seven games (Batman, Mandalorian, Foo Fighters were left).
-2. King Kong with lighter settings in `Tables\King Kong Premium (Stern 2025) VPMU.ini`, `[Player]` section: A `PFReflection = 3`; B = A with
-   `Refraction_Probe_Setting = 1`; D = B with `AAFactor = 0.6` (global values: PFReflection 5, AAFactor 0.75). **The file is left at whichever ran last**, so set
-   the lightest change that holds 60 fps by hand.
-3. `ShowFPS` back to 0, then the missing `(Playfield)`/`(Backglass)` videos of the VPMU tables, logged in `C:\temp\capture.log`.
-
-If they didn't finish: with VPX closed, run `C:\temp\spike2\fpsset.ps1 0` (it was left at 1, a readout in the corner; the original was 0), then
+### Preview videos (recording started 17:50 on 2026-12-29)
+Runs from the session that wrote this: `ShowFPS` back to 0, then the missing `(Playfield)`/`(Backglass)` videos of the VPMU tables, logged in `C:\temp\capture.log`.
+If that didn't finish: with VPX closed, run `C:\temp\spike2\fpsset.ps1 0` (it was left at 1, a readout in the corner; the original was 0), then
 `schtasks /run /tn lp-capvpmu` with the launcher in menu mode (it only records what's missing). The recorder's 120 s wait for SPIKE 2 games is untested: look at a video.
 
 ## Open items (priority order)
-0a. SPIKE 2: see how the running jobs ended (section above); pick King Kong's settings; check the videos; open the 10.9 wheel on RC5 and confirm all seven
+0a. SPIKE 2: check the preview videos (section above); open the 10.9 wheel on RC5 and confirm all seven
     show (the files are in its folder, not yet seen on the wheel itself); run one ordinary table on RC5 (only SPIKE 2 tables have been run on it).
 0b. SPIKE 2, user at the cab: play each game and judge sound, flipper feel and that each knocker matches its side.
 0. User's general 10.9 check at the cab: buttons, plunger, nudge, DOF, backglass, DMD, music.
