@@ -1,7 +1,7 @@
 # vpinball handoff (Faris Pin cab: tables, ROMs, altsound)
 
 This repo is only a working directory; it holds no code. The real work lives elsewhere (see Where things live).
-Last updated 2026-12-23.
+Last updated 2026-12-29.
 
 ## What this is
 Day-to-day care of the Faris Pin virtual pinball cab (`eric@100.88.10.29`, Tailscale `vpinball`, cmd.exe shell):
@@ -14,6 +14,7 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - `~/.claude/skills/vpin/`: cab reference skill.
 - `apps/vpx109/app.json` (this repo): the launchpin tile for VPX 10.9; tested by `tests/test_app_manifest.py`
   (run with launchpin's venv: `~/projects/launchpin/.venv/bin/python -m pytest -q tests`).
+- `~/.claude/skills/spike2-tables/`: SPIKE 2 / VPMU setup, update checker and cab-side installer (load it for any SPIKE 2 work).
 - `~/projects/launchpin`: the launcher (kill list for Popper leftovers lives in `launchpin/launcher.py`).
 - Uncommitted and not mine: `~/.claude/settings.json` model switch `opus` -> `sonnet`. User said to leave it.
 
@@ -58,8 +59,8 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Pointed at the 10.8 environment (2026-12-12), in `%APPDATA%\VPinballX\10.9\VPinballX.ini` (backup `VPinballX.ini.pre-edit.bak`;
   the ini was created by running `VPinballX_BGFX64.exe -v`, which imported 10.8's settings and texture caches):
   `[Frontend] TableFolders = C:\vPinball\VisualPinball\Tables`, `[Plugin.AltSound] Folder = ...\VPinMAME\altsound`,
-  `[Plugin.PUP] PUPFolder = C:\vPinball\PinUPSystem`. PinMAME is deliberately left unset: it follows the registered VPinMAME and its
-  `HKCU\Software\Freeware\Visual PinMame\globals` folders (all in `VisualPinball\VPinMame`), so ROMs/NVRAM/cfg/hi are shared.
+  `[Plugin.PUP] PUPFolder = C:\vPinball\PinUPSystem`. `[Plugin.PinMAME] PinMAMEPath` was unset until 2026-12-29, now set to `...\VisualPinball\VPinMAME` (the SPIKE 2 VPX app requires it; same folder as the registered VPinMAME and its
+  `HKCU\Software\Freeware\Visual PinMame\globals` folders, all in `VisualPinball\VPinMame`), so ROMs/NVRAM/cfg/hi are still shared.
   Junctions `VisualPinball-10.9\Music` and `\User` -> the 10.8 folders (10.9's legacy-layout fallback). Delete a junction with
   `rmdir` (no /s), never a recursive delete. Backglasses (`.directb2s`) sit beside the tables, so B2S finds them.
 - Input (2026-12-12): 10.9 does NOT migrate 10.8 inputs (its changelog says to redefine them). The cab's Pinscape reports only 3 axes, and 10.9
@@ -111,7 +112,19 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Open: whether the AC/DC video still shows on tables after the capture (unverified; user to check).
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
+## SPIKE 2 tables (2026-12-29): software ready, no game playable yet
+- Goal from the user: all SPIKE 2 tables set up and verified running smoothly on the cab.
+- Installed: SPIKE 2 VPX app 1.0.1, VPMU 1.4.5 (user folder; tools in `C:\vPinball\VPMU`). VPMU's own report is all ok, the app's required
+  rows are Ready, and VPX RC3's log shows the VPMU plugin loading. Ini backup `VPinballX.ini.pre-vpmu-20261229122758.bak`.
+- VPMU 1.4.6 and VPX RC4 exist. Not installed: 1.4.6 came out the same day, the app is pinned to 1.4.5; RC4 has nothing the cab needs.
+- Missing, only the user can supply: Stern card images (EULA is for machine owners) and VPMU tables (VPUniverse login).
+- First candidates: Iron Maiden LE 1.18 (`iron_118h`, PAD map `iron_maiden_le`, cab has a 1.0.12 table) and Batman 66 LE 1.14 (`bm66_114h`, map
+  `batman`, cab has 1.1.0; some mechanisms won't work). Whether those exact files fit the maps is unverified: converting needs the ROM set.
+- Undecided: LCD fullscreen on the backglass, or a region over the backglass art.
+- Unknown: whether the i5-3570 keeps up (see the skill). Test one game before collecting many.
+
 ## Open items (priority order)
+0a. SPIKE 2: get one card image + matching table from the user, build, convert/pair, choose the LCD layout, verify, then do the rest.
 0. User to run the 10.9 tile at the cab, finish the wizard, then play one table; report what is wrong (displays, buttons,
    DOF, backglass, DMD, music). Removing it = delete the tile folder and `VisualPinball-10.9`.
 1. User to test: Goldeneye and Street Fighter II should now play altsound; SF2 should now run with the ROM present.

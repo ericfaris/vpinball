@@ -20,3 +20,10 @@
 - `-CaptureAttract <spec.json>` works headless from an interactive scheduled task (SSH is session 0). 4K playfield takes >10 min (capture + encode on the i5-3570); 1080x1920, `veryfast`, `maxFrames 600` takes ~2 min. Killing it mid-encode leaves thousands of `.qoi` frames beside the output; set `workDir`, not the medias folder.
 - A wildcard like `(Playfield) <name>.*` also matches temp leftovers (`.capturetmp.f4v`, `_00001.qoi`): filter by real media extensions when asking "does this table have a video".
 - I misreported a table as pending because I read the monitor events instead of the log; check the log before correcting the user.
+
+## 2026-12-29: SPIKE 2 / VPMU groundwork
+- VPMU goes in `%APPDATA%\VPinballX\10.9`, not the program folder: our RC upgrades swap that folder. Confirmed loading in RC3's log.
+- Setting `PinMAMEPath` to the registered VPinMAME folder is safe: read the plugin source, it only skips the registry lookup.
+- launchpin program tiles: start with `/api/game?i=N`; `/api/open` is top-level items only and `/api/app/exit` doesn't stop them.
+- VPUniverse returns 403 to fetches; use search results for discovery and have the user download.
+- Check the emulator's issues for this CPU class before promising performance (VPMU issue 35).
