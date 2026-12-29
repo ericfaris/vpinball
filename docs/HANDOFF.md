@@ -38,12 +38,13 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Launcher deployed with `PinUpDisplay*` + `PinUpDOF.exe` in the Popper-leftover kill list (launchpin `d8bf8f3`).
 
 ## VPX 10.9 (beta) as a sibling of 10.8 (2026-12-12)
-- Installed at `C:\vPinball\VisualPinball-10.9`: **RC3** (v10.9.0-7477-001ea6b4f, swapped in 2026-12-23, `-v` confirmed; standalone BGFX x64 zip, no
-  Win32 editor; exe `VPinballX_BGFX64.exe`, a name no 10.8 exe shares). 10.8 and Popper are untouched. RC3 not yet launched by the user.
-  RC2 (launched 2026-12-22: wheel renders rotated with backglass; buttons, plunger, nudge, sound, DOF and SF2 performance not yet checked)
-  is kept in `VisualPinball-10.9-rc2`, Beta 2 in `VisualPinball-10.9-beta2` (junctions removed from both); ini backup
-  `VPinballX.ini.pre-rc3.bak`. Roll back: rmdir the two junctions in `VisualPinball-10.9` (no /s), rename the folders, `mklink /J`
+- Installed at `C:\vPinball\VisualPinball-10.9`: **RC5** (v10.9.0-7546-3c0fa80d6, swapped in 2026-12-29; standalone BGFX x64 zip, no
+  Win32 editor; exe `VPinballX_BGFX64.exe`, a name no 10.8 exe shares). 10.8 and Popper are untouched.
+  RC3 is kept in `VisualPinball-10.9-rc3`, RC2 in `-rc2`, Beta 2 in `-beta2` (junctions removed from all); ini backup
+  `VPinballX.ini.pre-rc5.bak`. Roll back: rmdir the two junctions in `VisualPinball-10.9` (no /s), rename the folders, `mklink /J`
   `Music` and `User` again, restore the ini.
+- RC5 fixes that matter here: a keyboard-hook crash during shutdown (RC3 left a `crash.dmp` on a hold-Exit, 2026-12-29 16:42), backglass
+  sounds playing twice as loud, faster `core.vbs`.
 - RC3 changes that matter here: AltSound and PUP stop when the game pauses or loses focus; scrambled PUP text fixed; the buy-in
   input is now "Extra Ball / Buy-In", default key `2` (was `B`).
 - Upgrading: download the `VPinballX-<ver>-windows-x64-Release.zip` asset, check its sha256 against GitHub's digest, extract beside the old
@@ -51,7 +52,7 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
   RC2 removed `[Input] RawKeyboard`.
 - Launched from launchpin, not Popper: program app `C:\launchpin\apps\vpx109\app.json` (source in this repo), tile
   "Visual Pinball 10.9" in Games, `lights.doflinx: keep`, no args = 10.9's own mini frontend. Hold-Exit kills it by exe.
-- Never run: first launch, the startup wizard (displays, rotated 4K playfield, backglass, input, nudge), `Frontend.TableFolders`
+- As first noted 2026-12-12 (since launched, tables play): startup wizard (displays, rotated 4K playfield, backglass, input, nudge), `Frontend.TableFolders`
   (set to `C:\vPinball\VisualPinball\Tables` to share the tables), DOF, backglass, DMD. The user must do the wizard at the cab.
 - Settings live per version in `%APPDATA%\VPinballX\10.9` (imported from 10.8 on first run). ROMs/NVRAM/altsound: the PinMAME
   plugin falls back to the registered VPinMAME (`VisualPinball\VPinMAME`), so 10.8 and 10.9 share NVRAM and high scores.
@@ -112,23 +113,42 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Open: whether the AC/DC video still shows on tables after the capture (unverified; user to check).
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
-## SPIKE 2 tables (2026-12-29): 2 of 7 games playing
+## SPIKE 2 tables (2026-12-29): all 7 games installed and playing
 - Goal from the user: all SPIKE 2 tables set up and verified running smoothly on the cab. Method, tools and per-game table list: `spike2-tables` skill.
-- **Working at 100% speed, started from the 10.9 tile:** `Iron Maiden LE (Stern 2018) VPMU`, `Batman 66 LE (Stern 2016) VPMU` (real game code, LCD on the
-  backglass, scoring, clean exit, Free Play on). Beside each: `.ini` (LCD placement, PuP off), `.nix`, `.vbs` (script with gear/shaker events muted).
-  Still to be judged by the user at the cab: sound, flipper feel, contactors.
-- The user downloaded 7 LE card images (this PC's Downloads). The other five (Mandalorian, Elvira, King Kong, Foo Fighters, Godzilla) need tables
-  only the user can download; their ROM sets were being built into `VPinMAME\roms`.
-- Card copies on the cab in `C:\temp\spike2\cards` (~32 GB) can go once every set is built.
-- Installed: SPIKE 2 VPX app 1.0.1, VPMU 1.4.5 (user folder; tools and `patcher` in `C:\vPinball\VPMU`). Ini backup `VPinballX.ini.pre-vpmu-20261229122758.bak`.
-  VPMU 1.4.6 and VPX RC4 exist, not installed (nothing the cab needs).
+- In `VisualPinball\Tables`, each `... VPMU.vpx` with `.ini` (LCD fullscreen on the backglass, PuP off) and `.nix`: Iron Maiden LE, Batman 66 LE, Elvira House of
+  Horrors LE, King Kong Premium, Godzilla LE, Mandalorian LE, Foo Fighters LE. Free Play is on. `.vbs` beside Iron Maiden, Batman and Mandalorian
+  (gear/shaker events muted) and Godzilla (its DOF name pointed away from the 1998 Sega game). Originals are kept unchanged.
+- Measured on RC5 (2026-12-29, up to 17:30): Elvira, Godzilla and Iron Maiden 100% game speed and 59-60 fps, clean logs and exits. Foo Fighters 100%
+  (fps on RC5 not read yet; 59 on RC3). Batman was being tested; Mandalorian only on RC3 so far (100%, 60 fps).
+  **King Kong is not smooth yet:** 100% game speed but 56-60 fps, GPU up to 88%, even with its Refraction Probe lowered from 3 to 2.
+- **DOF:** rows for `ehoh_113h`, `kkong_103h`, `godzilla_117h`, `ff_106h` added to `C:\DirectOutput\Config\directoutputconfig51.ini` and `30.ini` by the skill's
+  `dof_rows.py` (backups `*.pre-spike2.bak`). A DOF Config Tool update removes them: run it again.
+- Foo Fighters' plunger pulls back slowly: the plunger button needs about 4 s, or use the action button.
+- For the user to judge at the cab: sound, flipper feel, that each knocker matches its side.
+- Card copies on the cab were deleted 2026-12-29 (user agreed); the originals stay in this PC's Downloads.
+- Installed: SPIKE 2 VPX app 1.0.1, VPMU 1.4.5 (user folder; tools and `patcher` in `C:\vPinball\VPMU`; survives VPX swaps). 1.4.6 exists.
 - `apps/vpx109/run.cmd` plays the table named in `C:\temp\vpx109-play.txt` once, then deletes it; without that file it opens the wheel as before.
-- `lp-keys` and `lp-shotq` are test tasks on the cab (key presses, quiet screenshots).
+- `lp-keys`, `lp-shotq` and `lp-capvpmu` are tasks on the cab (key presses, quiet screenshots, preview-video recording). Their scripts are in the skill's `remote/`.
+- Wheel pictures: all seven have one in `Tables\medias`. Foo Fighters' was made from the table's own art (preview: https://claude.ai/artifact/F579b4N5CwSusL7vsCouds).
+- The originals of Iron Maiden, Batman, Godzilla and Foo Fighters are on the wheel too; the ones to play end in `VPMU`. Offered to move the original Godzilla and
+  Foo Fighters off the wheel; no answer yet.
+
+### Left running on the cab at 17:30 on 2026-12-29 (check how it ended first)
+Three chained jobs run from the session that wrote this, and stop if someone starts playing. They die with that session. Order:
+1. RC5 retest of all seven games (Batman, Mandalorian, Foo Fighters were left).
+2. King Kong with lighter settings in `Tables\King Kong Premium (Stern 2025) VPMU.ini`, `[Player]` section: A `PFReflection = 3`; B = A with
+   `Refraction_Probe_Setting = 1`; D = B with `AAFactor = 0.6` (global values: PFReflection 5, AAFactor 0.75). **The file is left at whichever ran last**, so set
+   the lightest change that holds 60 fps by hand.
+3. `ShowFPS` back to 0, then the missing `(Playfield)`/`(Backglass)` videos of the VPMU tables, logged in `C:\temp\capture.log`.
+
+If they didn't finish: with VPX closed, run `C:\temp\spike2\fpsset.ps1 0` (it was left at 1, a readout in the corner; the original was 0), then
+`schtasks /run /tn lp-capvpmu` with the launcher in menu mode (it only records what's missing). The recorder's 120 s wait for SPIKE 2 games is untested: look at a video.
 
 ## Open items (priority order)
-0a. SPIKE 2: user plays a ball on Iron Maiden and Batman; get the five missing tables; convert, set up and verify each.
-0. User to run the 10.9 tile at the cab, finish the wizard, then play one table; report what is wrong (displays, buttons,
-   DOF, backglass, DMD, music). Removing it = delete the tile folder and `VisualPinball-10.9`.
+0a. SPIKE 2: see how the running jobs ended (section above); pick King Kong's settings; check the videos; open the 10.9 wheel on RC5 and confirm all seven
+    show (the files are in its folder, not yet seen on the wheel itself); run one ordinary table on RC5 (only SPIKE 2 tables have been run on it).
+0b. SPIKE 2, user at the cab: play each game and judge sound, flipper feel and that each knocker matches its side.
+0. User's general 10.9 check at the cab: buttons, plunger, nudge, DOF, backglass, DMD, music.
 1. User to test: Goldeneye and Street Fighter II should now play altsound; SF2 should now run with the ROM present.
    If altsound still doesn't play, read `Tables\altsound.log` on the cab.
 2. User to confirm the Popper-exit fix: after exiting a table, `tasklist` should show no PinUp* except PinVol-unrelated

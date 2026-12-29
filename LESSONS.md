@@ -31,3 +31,7 @@
 - WSL couldn't reach the cab's LAN address: the `study` app's Docker network covers 192.168.64.0/20. ssh through a Windows `node.exe` relay gives 11 MB/s vs 2 over Tailscale.
 - A converted table still fires its original DOF events, gear motor and shaker included, and loads its old PuP pack: mute and disable them per table.
 - Stale screenshots fooled two checks (a 24 MB PNG takes over 8 s to save under load): delete the marker first and wait for a new one.
+- Game speed is not picture smoothness: King Kong ran its code at 100% while drawing 55-60 fps. Measure both (F11 text; VPX keeps the F11 state in `ShowFPS`).
+- A DOF row is found by name, not by game: marty02's Godzilla uses `godzilla`, which is the 1998 Sega row. Look the name up before the first start.
+- A VPURemix `.dif` is a JojoDiff patch; applied without the Windows tool, checked against the author's SHA-256 of the original.
+- A test ball that "does nothing" may just be a weak plunge: look at the lane before suspecting the conversion.
