@@ -119,7 +119,9 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - VPMU 1.4.6 and VPX RC4 exist. Not installed: 1.4.6 came out the same day, the app is pinned to 1.4.5; RC4 has nothing the cab needs.
 - Missing, only the user can supply: Stern card images (EULA is for machine owners) and VPMU tables (VPUniverse login).
 - First candidates: Iron Maiden LE 1.18 (`iron_118h`, PAD map `iron_maiden_le`, cab has a 1.0.12 table) and Batman 66 LE 1.14 (`bm66_114h`, map
-  `batman`, cab has 1.1.0; some mechanisms won't work). Whether those exact files fit the maps is unverified: converting needs the ROM set.
+  `batman`, cab has 1.1.0; some mechanisms won't work). Checked 2026-12-29 without a ROM: every mapped switch, lamp and
+  kicker exists in both files (Iron Maiden 32/32 switches, 104/104 lamps; Batman 56/56, 99/99) and the script generator runs on both. Batman's map
+  uses `switch_rewrite`, which vpmu-patcher doesn't support. Still untested: the conversion against a real ROM set, and play.
 - Undecided: LCD fullscreen on the backglass, or a region over the backglass art.
 - Unknown: whether the i5-3570 keeps up (see the skill). Test one game before collecting many.
 
