@@ -128,20 +128,21 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Card copies on the cab were deleted 2026-12-29 (user agreed); the originals stay in this PC's Downloads.
 - Installed: SPIKE 2 VPX app 1.0.1, VPMU 1.4.5 (user folder; tools and `patcher` in `C:\vPinball\VPMU`; survives VPX swaps). 1.4.6 exists.
 - `apps/vpx109/run.cmd` plays the table named in `C:\temp\vpx109-play.txt` once, then deletes it; without that file it opens the wheel as before.
-- `lp-keys`, `lp-shotq` and `lp-capvpmu` are tasks on the cab (key presses, quiet screenshots, preview-video recording). Their scripts are in the skill's `remote/`.
+- `lp-keys`, `lp-shotq` and `lp-rec` are tasks on the cab (key presses, quiet screenshots, screen recording). Their scripts are in the skill's `remote/`.
+- Checked on RC5 (2026-12-29): all seven show on the 10.9 wheel with wheel, playfield and backglass media; an ordinary table (Batman The Dark Knight) starts from
+  the wheel, begins a game and exits cleanly.
 - Wheel pictures: all seven have one in `Tables\medias`. Foo Fighters' was made from the table's own art (preview: https://claude.ai/artifact/F579b4N5CwSusL7vsCouds).
 - The originals of Iron Maiden, Batman, Godzilla and Foo Fighters are on the wheel too; the ones to play end in `VPMU`. Offered to move the original Godzilla and
   Foo Fighters off the wheel; no answer yet.
 
-### Preview videos (recording started 17:50 on 2026-12-29)
-Runs from the session that wrote this: `ShowFPS` back to 0, then the missing `(Playfield)`/`(Backglass)` videos of the VPMU tables, logged in `C:\temp\capture.log`.
-If that didn't finish: with VPX closed, run `C:\temp\spike2\fpsset.ps1 0` (it was left at 1, a readout in the corner; the original was 0), then
-`schtasks /run /tn lp-capvpmu` with the launcher in menu mode (it only records what's missing). The recorder's 120 s wait for SPIKE 2 games is untested: look at a video.
+### Preview videos
+Filmed live with the skill's `cabtest.sh record "<table>"` into `Tables\medias` (`(Playfield)`/`(Backglass)` `.mp4`, 20 s of attract mode). VPX's own capture can't do
+these games (it fast-forwards the table, the game boots in real time). `ShowFPS` is back to 0.
 
 ## Open items (priority order)
-0a. SPIKE 2: check the preview videos (section above); open the 10.9 wheel on RC5 and confirm all seven
-    show (the files are in its folder, not yet seen on the wheel itself); run one ordinary table on RC5 (only SPIKE 2 tables have been run on it).
-0b. SPIKE 2, user at the cab: play each game and judge sound, flipper feel and that each knocker matches its side.
+0a. SPIKE 2, user at the cab: play each game and judge sound, flipper feel and that each knocker matches its side.
+0b. The `(Playfield) *.f4v` previews that VPX's own capture made on 2026-12-13 play sideways and small on the wheel (seen on Dark Knight). The sideways full-screen
+    1920x1080 `.mp4` format shows correctly. Offered to convert them; not done.
 0. User's general 10.9 check at the cab: buttons, plunger, nudge, DOF, backglass, DMD, music.
 1. User to test: Goldeneye and Street Fighter II should now play altsound; SF2 should now run with the ROM present.
    If altsound still doesn't play, read `Tables\altsound.log` on the cab.

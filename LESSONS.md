@@ -36,3 +36,4 @@
 - A VPURemix `.dif` is a JojoDiff patch; applied without the Windows tool, checked against the author's SHA-256 of the original.
 - A test ball that "does nothing" may just be a weak plunge: look at the lane before suspecting the conversion.
 - King Kong's frame drops: `AAFactor` 0.75 to 0.6 fixed them; reflections and refraction did almost nothing. Try the drawing resolution first.
+- VPX 10.9's media capture fast-forwards the table, so an emulated SPIKE 2 game hasn't booted when it films. Record the real screen (ffmpeg `ddagrab` + nvenc) instead.
