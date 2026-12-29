@@ -27,3 +27,7 @@
 - launchpin program tiles: start with `/api/game?i=N`; `/api/open` is top-level items only and `/api/app/exit` doesn't stop them.
 - VPUniverse returns 403 to fetches; use search results for discovery and have the user download.
 - Check the emulator's issues for this CPU class before promising performance (VPMU issue 35).
+- Test through the launcher's tile, not by starting VPX directly: the chooser's Edge pages cost ~1.4 cores and only the tile closes them (95% vs 100% speed).
+- WSL couldn't reach the cab's LAN address: the `study` app's Docker network covers 192.168.64.0/20. ssh through a Windows `node.exe` relay gives 11 MB/s vs 2 over Tailscale.
+- A converted table still fires its original DOF events, gear motor and shaker included, and loads its old PuP pack: mute and disable them per table.
+- Stale screenshots fooled two checks (a 24 MB PNG takes over 8 s to save under load): delete the marker first and wait for a new one.

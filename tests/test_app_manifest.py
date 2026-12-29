@@ -32,3 +32,12 @@ def test_manifest_validates_against_launchpin():
     folder = ROOT / "apps" / "vpx109"
     app = validate(json.loads(MANIFEST.read_text()), folder)
     assert app.kind == "program" and app.doflinx == "keep" and not app.top
+
+
+def test_run_cmd_opens_the_wheel_unless_a_table_is_requested_once():
+    lines = [ln.strip() for ln in (ROOT / "apps" / "vpx109" / "run.cmd").read_text().splitlines()]
+    delete = lines.index(r"if exist C:\temp\vpx109-play.txt del C:\temp\vpx109-play.txt")
+    wheel = lines.index("VPinballX_BGFX64.exe")
+    play = lines.index('VPinballX_BGFX64.exe -play "%PLAY%"')
+    assert delete < lines.index("if defined PLAY goto play") < wheel < play   # the request never outlives one start
+    assert lines[wheel + 1] == "exit /b"

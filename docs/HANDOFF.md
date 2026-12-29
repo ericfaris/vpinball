@@ -112,21 +112,21 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Open: whether the AC/DC video still shows on tables after the capture (unverified; user to check).
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
-## SPIKE 2 tables (2026-12-29): software ready, no game playable yet
-- Goal from the user: all SPIKE 2 tables set up and verified running smoothly on the cab.
-- Installed: SPIKE 2 VPX app 1.0.1, VPMU 1.4.5 (user folder; tools in `C:\vPinball\VPMU`). VPMU's own report is all ok, the app's required
-  rows are Ready, and VPX RC3's log shows the VPMU plugin loading. Ini backup `VPinballX.ini.pre-vpmu-20261229122758.bak`.
-- VPMU 1.4.6 and VPX RC4 exist. Not installed: 1.4.6 came out the same day, the app is pinned to 1.4.5; RC4 has nothing the cab needs.
-- Missing, only the user can supply: Stern card images (EULA is for machine owners) and VPMU tables (VPUniverse login).
-- First candidates: Iron Maiden LE 1.18 (`iron_118h`, PAD map `iron_maiden_le`, cab has a 1.0.12 table) and Batman 66 LE 1.14 (`bm66_114h`, map
-  `batman`, cab has 1.1.0; some mechanisms won't work). Checked 2026-12-29 without a ROM: every mapped switch, lamp and
-  kicker exists in both files (Iron Maiden 32/32 switches, 104/104 lamps; Batman 56/56, 99/99) and the script generator runs on both. Batman's map
-  uses `switch_rewrite`, which vpmu-patcher doesn't support. Still untested: the conversion against a real ROM set, and play.
-- Undecided: LCD fullscreen on the backglass, or a region over the backglass art.
-- Unknown: whether the i5-3570 keeps up (see the skill). Test one game before collecting many.
+## SPIKE 2 tables (2026-12-29): 2 of 7 games playing
+- Goal from the user: all SPIKE 2 tables set up and verified running smoothly on the cab. Method, tools and per-game table list: `spike2-tables` skill.
+- **Working at 100% speed, started from the 10.9 tile:** `Iron Maiden LE (Stern 2018) VPMU`, `Batman 66 LE (Stern 2016) VPMU` (real game code, LCD on the
+  backglass, scoring, clean exit, Free Play on). Beside each: `.ini` (LCD placement, PuP off), `.nix`, `.vbs` (script with gear/shaker events muted).
+  Still to be judged by the user at the cab: sound, flipper feel, contactors.
+- The user downloaded 7 LE card images (this PC's Downloads). The other five (Mandalorian, Elvira, King Kong, Foo Fighters, Godzilla) need tables
+  only the user can download; their ROM sets were being built into `VPinMAME\roms`.
+- Card copies on the cab in `C:\temp\spike2\cards` (~32 GB) can go once every set is built.
+- Installed: SPIKE 2 VPX app 1.0.1, VPMU 1.4.5 (user folder; tools and `patcher` in `C:\vPinball\VPMU`). Ini backup `VPinballX.ini.pre-vpmu-20261229122758.bak`.
+  VPMU 1.4.6 and VPX RC4 exist, not installed (nothing the cab needs).
+- `apps/vpx109/run.cmd` plays the table named in `C:\temp\vpx109-play.txt` once, then deletes it; without that file it opens the wheel as before.
+- `lp-keys` and `lp-shotq` are test tasks on the cab (key presses, quiet screenshots).
 
 ## Open items (priority order)
-0a. SPIKE 2: get one card image + matching table from the user, build, convert/pair, choose the LCD layout, verify, then do the rest.
+0a. SPIKE 2: user plays a ball on Iron Maiden and Batman; get the five missing tables; convert, set up and verify each.
 0. User to run the 10.9 tile at the cab, finish the wizard, then play one table; report what is wrong (displays, buttons,
    DOF, backglass, DMD, music). Removing it = delete the tile folder and `VisualPinball-10.9`.
 1. User to test: Goldeneye and Street Fighter II should now play altsound; SF2 should now run with the ROM present.
