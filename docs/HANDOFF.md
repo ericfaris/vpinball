@@ -169,7 +169,8 @@ these games (it fast-forwards the table, the game boots in real time). `ShowFPS`
 - Sound wiring (user confirmed with Swarmfall's check screen, 2026-12-30): USB 7.1 card -> three amps. Front jack = backglass speakers, Rear = back of playfield, Side = front of playfield.
 - Sound levels (2026-12-30): amps set by the user with Windows at 45%; loudness is the cab's dial. ThumpSSF works again (Equalizer APO on endpoint `05629e09`; `config.txt` includes only `ThumpSSF.txt`).
   If the card gets a new endpoint (other USB port, driver reinstall), rerun EQ APO's `Configurator.exe` and restart. Backup of the settings before this: `C:\vPinball\sound-backup-20261230`.
-- Per-table volume in 10.9: in a table, F12 > Sound Settings, change Backglass/Playfield Volume, Start saves, choose "Save as Table Override" (goes in `<table>.ini`). MagnaSaves move, flippers change; the plunger button resets the page to defaults.
+- 10.9's in-game menu opens with both MagnaSaves together or F12 (2026-12-30: `[Input] Mapping.InGameUI = Key;69|Key;224&Key;228`; `|` = or, `&` = together; backup `VPinballX.ini.pre-menubutton.bak`). Not yet tried by the user.
+- Per-table volume in 10.9: in a table, open that menu > Sound Settings, change Backglass/Playfield Volume, Start saves, choose "Save as Table Override" (goes in `<table>.ini`). MagnaSaves move, flippers change; the plunger button resets the page to defaults.
   Both volumes are already at 99-100%, so they only go down; a quiet table's "Audio Source Levels" go up to 200%.
 - No sound at all: check that no cable is in the card's Line In jack (the front playfield amp's was, 2026-12-29), then unplug and replug the card's USB. 
 - Never edit `tablesync.py` with a scripted slice-replace: use exact `count==1` asserts. The skill folder was untracked
