@@ -132,8 +132,8 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Checked on RC5 (2026-12-29): all seven show on the 10.9 wheel with wheel, playfield and backglass media; an ordinary table (Batman The Dark Knight) starts from
   the wheel, begins a game and exits cleanly.
 - Wheel pictures: all seven have one in `Tables\medias`. Foo Fighters' was made from the table's own art (preview: https://claude.ai/artifact/F579b4N5CwSusL7vsCouds).
-- The originals of Iron Maiden, Batman, Godzilla and Foo Fighters are on the wheel too; the ones to play end in `VPMU`. Offered to move the original Godzilla and
-  Foo Fighters off the wheel; no answer yet.
+- The games to play end in `VPMU`. The original Iron Maiden and Batman 66 tables are on the wheel too. The original Godzilla and Foo Fighters (only the source for the
+  conversions; needed again to redo them) were moved to `C:\vPinball\VisualPinball\SPIKE2-originals` on 2026-12-29, as the user asked.
 
 ### Preview videos
 Filmed live with the skill's `cabtest.sh record "<table>"` into `Tables\medias` (`(Playfield)`/`(Backglass)` `.mp4`, 20 s of attract mode). VPX's own capture can't do
@@ -141,8 +141,12 @@ these games (it fast-forwards the table, the game boots in real time). `ShowFPS`
 
 ## Open items (priority order)
 0a. SPIKE 2, user at the cab: play each game and judge sound, flipper feel and that each knocker matches its side.
-0b. The `(Playfield) *.f4v` previews that VPX's own capture made on 2026-12-13 play sideways and small on the wheel (seen on Dark Knight). The sideways full-screen
-    1920x1080 `.mp4` format shows correctly. Offered to convert them; not done.
+0b. Older preview videos (user said yes, 2026-12-29): 15 of the 18 `(Playfield) *.f4v` that VPX's own capture made on 2026-12-13 play small and sideways on the wheel.
+    Being filmed again live since 19:16, about 3 min each, from the session that wrote this (it stops if someone plays or the session closes). Each old
+    file moves to `C:\vPinball\VisualPinball\old-previews` once its table is filmed. **Whatever `(Playfield) *.f4v` is still in `Tables\medias` is still to do**, except Scared Stiff,
+    Street Fighter II and World Cup Soccer, which are fine. To finish, per table, with the launcher in menu mode:
+    `WAIT=70 TYPES=Playfield ASIDE='C:\vPinball\VisualPinball\old-previews' ~/.claude/skills/spike2-tables/cabtest.sh record "<table name without .vpx>"`.
+    The new videos aren't checked yet: look at a frame of each (loaded table, lights on, no loading screen; raise `WAIT` if not).
 0. User's general 10.9 check at the cab: buttons, plunger, nudge, DOF, backglass, DMD, music.
 1. User to test: Goldeneye and Street Fighter II should now play altsound; SF2 should now run with the ROM present.
    If altsound still doesn't play, read `Tables\altsound.log` on the cab.
