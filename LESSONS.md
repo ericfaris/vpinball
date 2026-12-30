@@ -37,3 +37,12 @@
 - A test ball that "does nothing" may just be a weak plunge: look at the lane before suspecting the conversion.
 - King Kong's frame drops: `AAFactor` 0.75 to 0.6 fixed them; reflections and refraction did almost nothing. Try the drawing resolution first.
 - VPX 10.9's media capture fast-forwards the table, so an emulated SPIKE 2 game hasn't booted when it films. Record the real screen (ffmpeg `ddagrab` + nvenc) instead.
+
+## 2026-12-29: "no sound from the tables"
+- **Cause: an audio cable was in the USB 7.1 card's Line In jack instead of an output.** Every software check passed. For "no sound at all", check the plugs on the card first.
+- Windows' output meter only proves sound reached the card, not that it left on the right jack. It moved the whole time.
+- What narrowed it down: a different number of beeps per output, looped while the user listened (both monitors played, the USB card didn't). A one-shot beep is over before the user is ready.
+- Ask whether the user is changing the volume before blaming software. The master volume kept dropping to 4-7%; it was the user turning it down because the amp was up high, not PinVol. A script that kept raising it was fighting them, with the amp up high, until they had to power the cab off. Never write the volume or loop sounds from a script; ask before each sound test.
+- Core Audio from SSH (session 0) fails with "Value does not fall within the expected range": run the script as an interactive scheduled task.
+- 10.9 logs "Table sound device was not found (1), using default": `SoundDevice = 1` is a 10.8 index. Harmless while the default is the USB 7.1 card.
+- Equalizer APO's records name only older endpoints, not the card's current one (`05629e09`, since 2026-10-30), so ThumpSSF and PinVol's SSF gains probably do nothing. `{62dc1a93...}`/`{637c490d...}` in FxProperties are Microsoft's default effects, not EQ APO.
