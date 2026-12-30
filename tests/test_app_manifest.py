@@ -31,7 +31,7 @@ def test_manifest_validates_against_launchpin():
     from launchpin.apps import validate
     folder = ROOT / "apps" / "vpx109"
     app = validate(json.loads(MANIFEST.read_text()), folder)
-    assert app.kind == "program" and app.doflinx == "keep" and not app.top
+    assert app.kind == "program" and app.doflinx == "keep" and app.top and app.order == 0   # the main menu, where Popper's Pinball was
 
 
 def test_run_cmd_opens_the_wheel_unless_a_table_is_requested_once():

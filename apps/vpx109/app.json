@@ -3,6 +3,11 @@
   "name": "Visual Pinball 10.9",
   "sub": "VPX 10.9 beta \u00b7 standalone player and table wheel",
   "kind": "program",
+  "top": true,
+  "order": 0,
+  "tile": {
+    "c1": "#ff2a3d"
+  },
   "command": [
     "cmd",
     "/c",

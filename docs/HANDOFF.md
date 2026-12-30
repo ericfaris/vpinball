@@ -50,8 +50,10 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Upgrading: download the `VPinballX-<ver>-windows-x64-Release.zip` asset, check its sha256 against GitHub's digest, extract beside the old
   folder, swap names, recreate the two junctions, run `-v`. The `Plunger0`/`Nudge0` ini keys are unchanged in RC2 (only on-screen numbering is 1-based).
   RC2 removed `[Input] RawKeyboard`.
+- The user no longer uses Popper (2026-12-30). Its Pinball item is hidden (`"hide": ["pinball"]` in `C:\launchpin\launcher.json`) and the 10.9 tile is first on the main menu (`"top": true`).
+  Delete nothing of Popper's or 10.8's: 10.9 uses the same table, VPinMAME and PUP folders.
 - Launched from launchpin, not Popper: program app `C:\launchpin\apps\vpx109\app.json` (source in this repo), tile
-  "Visual Pinball 10.9" in Games, `lights.doflinx: keep`, no args = 10.9's own mini frontend. Hold-Exit kills it by exe.
+  "Visual Pinball 10.9" on the main menu, `lights.doflinx: keep`, no args = 10.9's own mini frontend. Hold-Exit kills it by exe.
 - As first noted 2026-12-12 (since launched, tables play): startup wizard (displays, rotated 4K playfield, backglass, input, nudge), `Frontend.TableFolders`
   (set to `C:\vPinball\VisualPinball\Tables` to share the tables), DOF, backglass, DMD. The user must do the wizard at the cab.
 - Settings live per version in `%APPDATA%\VPinballX\10.9` (imported from 10.8 on first run). ROMs/NVRAM/altsound: the PinMAME
@@ -147,7 +149,6 @@ these games (it fast-forwards the table, the game boots in real time). `ShowFPS`
     Street Fighter II and World Cup Soccer, which are fine. To finish, per table, with the launcher in menu mode:
     `WAIT=70 TYPES=Playfield ASIDE='C:\vPinball\VisualPinball\old-previews' ~/.claude/skills/spike2-tables/cabtest.sh record "<table name without .vpx>"`.
     The new videos aren't checked yet: look at a frame of each (loaded table, lights on, no loading screen; raise `WAIT` if not).
-0c. The user no longer uses Popper (2026-12-30). Offered, not decided: take "Pinball" off launchpin's menu and move the 10.9 tile to the top level. Delete nothing: 10.9 uses the same table, VPinMAME and PUP folders.
 0. User's general 10.9 check at the cab: buttons, plunger, nudge, DOF, backglass, DMD, music.
 1. User to test: Goldeneye and Street Fighter II should now play altsound; SF2 should now run with the ROM present.
    If altsound still doesn't play, read `Tables\altsound.log` on the cab.
