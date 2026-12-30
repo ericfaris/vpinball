@@ -39,7 +39,9 @@
 - VPX 10.9's media capture fast-forwards the table, so an emulated SPIKE 2 game hasn't booted when it films. Record the real screen (ffmpeg `ddagrab` + nvenc) instead.
 
 ## 2026-12-29: "no sound from the tables"
-- **Cause: an audio cable was in the USB 7.1 card's Line In jack instead of an output.** Every software check passed. For "no sound at all", check the plugs on the card first.
+- **Fixed at the cab: the front playfield amp's cable was in the USB 7.1 card's Line In jack, and the card was unplugged and replugged.** Every software check passed.
+  The one cable doesn't explain why the other two amps were silent too (the beep went to all 8 channels): a locked-up card reset by the replug, other plugs, or amp levels are all possible, not confirmed.
+  For "no sound at all": check the plugs, then replug the card's USB.
 - Windows' output meter only proves sound reached the card, not that it left on the right jack. It moved the whole time.
 - What narrowed it down: a different number of beeps per output, looped while the user listened (both monitors played, the USB card didn't). A one-shot beep is over before the user is ready.
 - Ask whether the user is changing the volume before blaming software. The master volume kept dropping to 4-7%; it was the user turning it down because the amp was up high, not PinVol. A script that kept raising it was fighting them, with the amp up high, until they had to power the cab off. Never write the volume or loop sounds from a script; ask before each sound test.

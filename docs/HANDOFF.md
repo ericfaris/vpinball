@@ -168,7 +168,8 @@ these games (it fast-forwards the table, the game boots in real time). `ShowFPS`
 - Rules cards are installed automatically; a plain `<table>.png` is not treated as one.
 
 ## Gotchas
-- No sound at all: check that no cable is in the USB 7.1 card's Line In jack (it was, 2026-12-29). The user sets loudness with the cab's volume buttons, so a low Windows volume (4-7%) is normal.
+- Sound wiring (user confirmed with Swarmfall's check screen, 2026-12-30): USB 7.1 card -> three amps. Front jack = backglass speakers, Rear = back of playfield, Side = front of playfield.
+- No sound at all: check that no cable is in the card's Line In jack (the front playfield amp's was, 2026-12-29), then unplug and replug the card's USB. The user sets loudness with the cab's volume buttons, so a low Windows volume (4-7%) is normal.
 - Never edit `tablesync.py` with a scripted slice-replace: use exact `count==1` asserts. The skill folder was untracked
   once; a bad edit deleted 190 lines and was recovered from `~/.claude/file-history/<session>/<hash>@vN`.
 - Check mode before any launcher restart (`curl.exe -s http://127.0.0.1:8755/api/state`); a restart drops what the user is doing.
