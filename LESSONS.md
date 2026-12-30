@@ -52,3 +52,4 @@
 - EQ APO's old `peace.txt` moved everything under 150 Hz from the backglass speakers to the sub jack, which has no amp. Left out of `config.txt`.
 - Amps too high forced Windows down to 4-7%. Now the amps are set with Windows at 45%, and the dial has a useful range.
 - PinVol doesn't recognize 10.9 tables: they all share its `System` level. Per-table volume belongs in 10.9 itself (Sound Settings, saved as a table override).
+- 10.9's in-game menu is easy to break from cab buttons: the plunger button resets the whole page, and "Save Globally" applies it to every table. One pass cost surround sound and the table folder. Diff `VPinballX.ini` against the last `.bak` to find what changed.
