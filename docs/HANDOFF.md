@@ -176,8 +176,8 @@ these games (it fast-forwards the table, the game boots in real time). `ShowFPS`
   Frontend settings can lose `TableFolders` the same way ("No table to display"): it must be `C:\vPinball\VisualPinball\Tables`. Close 10.9 before editing the ini. Backup: `.pre-folderfix.bak`.
   Both volumes are already at 99-100%, so they only go down; a quiet table's "Audio Source Levels" go up to 200%.
 - 10.9 sound settings for this cab: `Sound3D = 5`, both devices the USB card, `SoundDeviceHaptic` empty. The haptic output is a second copy of the playfield sounds for a separate card; on this card it played them through the backglass speakers (turned off 2026-12-30).
-- **To check with the user:** VPX's `Sound3D = 5` sends the player's end to channels 5/6 (Rear jack) and the far end to 7/8 (Side jack) (`src/audio/MixNode.cpp`, RC5). This cab is wired the other way (Rear = back of playfield), so flippers may thump at the far end.
-  If they do: swap the Rear and Side plugs (amps down), then make Swarmfall's `swapexciters` the default (`src/sound.js`) and update the wiring note above and in the `vpin` skill.
+- Playfield front/back: the user says the exciters are set up correctly (2026-12-30), so leave the plugs alone. Only if flippers are ever felt at the wrong end: VPX's `Sound3D = 5` sends the player's end to
+  channels 5/6 (Rear) and the far end to 7/8 (Side) (`src/audio/MixNode.cpp`, RC5), the reverse of the jack note above; Swarmfall has a `swapexciters` switch.
 - No sound at all: check that no cable is in the card's Line In jack (the front playfield amp's was, 2026-12-29), then unplug and replug the card's USB. 
 - Never edit `tablesync.py` with a scripted slice-replace: use exact `count==1` asserts. The skill folder was untracked
   once; a bad edit deleted 190 lines and was recovered from `~/.claude/file-history/<session>/<hash>@vN`.
