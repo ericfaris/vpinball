@@ -147,9 +147,7 @@ these games (it fast-forwards the table, the game boots in real time). `ShowFPS`
     Street Fighter II and World Cup Soccer, which are fine. To finish, per table, with the launcher in menu mode:
     `WAIT=70 TYPES=Playfield ASIDE='C:\vPinball\VisualPinball\old-previews' ~/.claude/skills/spike2-tables/cabtest.sh record "<table name without .vpx>"`.
     The new videos aren't checked yet: look at a frame of each (loaded table, lights on, no loading screen; raise `WAIT` if not).
-0c. ThumpSSF (bass thump on the exciters) is probably inactive: Equalizer APO isn't attached to the USB 7.1 card's current endpoint (`05629e09`, since 2026-10-30).
-    Fix with the user's OK: run EQ APO's Configurator, tick that device, reboot, then compare the feel. Start with the volume low: PinVol's saved SSF gains
-    (rear +19 dB, side +14 dB) could come back too; `config.txt` didn't include `PinVolSSF.txt` on 2026-12-29.
+0c. The user no longer uses Popper (2026-12-30). Offered, not decided: take "Pinball" off launchpin's menu and move the 10.9 tile to the top level. Delete nothing: 10.9 uses the same table, VPinMAME and PUP folders.
 0. User's general 10.9 check at the cab: buttons, plunger, nudge, DOF, backglass, DMD, music.
 1. User to test: Goldeneye and Street Fighter II should now play altsound; SF2 should now run with the ROM present.
    If altsound still doesn't play, read `Tables\altsound.log` on the cab.
@@ -169,7 +167,11 @@ these games (it fast-forwards the table, the game boots in real time). `ShowFPS`
 
 ## Gotchas
 - Sound wiring (user confirmed with Swarmfall's check screen, 2026-12-30): USB 7.1 card -> three amps. Front jack = backglass speakers, Rear = back of playfield, Side = front of playfield.
-- No sound at all: check that no cable is in the card's Line In jack (the front playfield amp's was, 2026-12-29), then unplug and replug the card's USB. The user sets loudness with the cab's volume buttons, so a low Windows volume (4-7%) is normal.
+- Sound levels (2026-12-30): amps set by the user with Windows at 45%; loudness is the cab's dial. ThumpSSF works again (Equalizer APO on endpoint `05629e09`; `config.txt` includes only `ThumpSSF.txt`).
+  If the card gets a new endpoint (other USB port, driver reinstall), rerun EQ APO's `Configurator.exe` and restart. Backup of the settings before this: `C:\vPinball\sound-backup-20261230`.
+- Per-table volume in 10.9: in a table, F12 > Sound Settings, change Backglass/Playfield Volume, Start saves, choose "Save as Table Override" (goes in `<table>.ini`). MagnaSaves move, flippers change; the plunger button resets the page to defaults.
+  Both volumes are already at 99-100%, so they only go down; a quiet table's "Audio Source Levels" go up to 200%.
+- No sound at all: check that no cable is in the card's Line In jack (the front playfield amp's was, 2026-12-29), then unplug and replug the card's USB. 
 - Never edit `tablesync.py` with a scripted slice-replace: use exact `count==1` asserts. The skill folder was untracked
   once; a bad edit deleted 190 lines and was recovered from `~/.claude/file-history/<session>/<hash>@vN`.
 - Check mode before any launcher restart (`curl.exe -s http://127.0.0.1:8755/api/state`); a restart drops what the user is doing.

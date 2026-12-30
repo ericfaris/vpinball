@@ -47,4 +47,8 @@
 - Ask whether the user is changing the volume before blaming software. The master volume kept dropping to 4-7%; it was the user turning it down because the amp was up high, not PinVol. A script that kept raising it was fighting them, with the amp up high, until they had to power the cab off. Never write the volume or loop sounds from a script; ask before each sound test.
 - Core Audio from SSH (session 0) fails with "Value does not fall within the expected range": run the script as an interactive scheduled task.
 - 10.9 logs "Table sound device was not found (1), using default": `SoundDevice = 1` is a 10.8 index. Harmless while the default is the USB 7.1 card.
-- Equalizer APO's records name only older endpoints, not the card's current one (`05629e09`, since 2026-10-30), so ThumpSSF and PinVol's SSF gains probably do nothing. `{62dc1a93...}`/`{637c490d...}` in FxProperties are Microsoft's default effects, not EQ APO.
+- ThumpSSF had done nothing since 2026-10-30: Equalizer APO is attached per Windows endpoint, and the card had got a new one (`05629e09`). Reattached 2026-12-30 with `Configurator.exe` plus a restart;
+  the user feels the thump. Check: `tasklist /m MHThumpSSF.dll` lists `audiodg.exe` while something plays. `{62dc1a93...}`/`{637c490d...}` in FxProperties are Microsoft's effects; EQ APO's are `{EACD2258...}`/`{EC1CC9CE...}`.
+- EQ APO's old `peace.txt` moved everything under 150 Hz from the backglass speakers to the sub jack, which has no amp. Left out of `config.txt`.
+- Amps too high forced Windows down to 4-7%. Now the amps are set with Windows at 45%, and the dial has a useful range.
+- PinVol doesn't recognize 10.9 tables: they all share its `System` level. Per-table volume belongs in 10.9 itself (Sound Settings, saved as a table override).
