@@ -150,8 +150,8 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 
 ### Wheel filter (2026-12-30)
 - The seven SPIKE 2 tables carry the tag `SPIKE 2` (a small `.info` beside each). Filter: menu > Table > Table Navigation > by tag.
-- VPX reads maker, year, tags and favorites only from `.info`, and records plays only where that file exists. The other tables have none, so the
-  Manufacturer and Year filters are empty and last played / play count sorting only covers these seven. Offered to the user, not done: fill them from the file names.
+- VPX reads maker, year, tags and favorites only from `.info`, and counts plays only where that file exists. All 111 tables have one since 2026-12-30,
+  with maker and year from the file name (`vpin-tables` skill, `table_info.py`; run it after installing tables). Fan-made tables have the maker `Original`.
 
 ### Preview videos
 Filmed live with the skill's `cabtest.sh record "<table>"` into `Tables\medias` (`(Playfield)`/`(Backglass)` `.mp4`, 20 s of attract mode). VPX's own capture can't do
