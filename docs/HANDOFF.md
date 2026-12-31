@@ -1,7 +1,7 @@
 # vpinball handoff (Faris Pin cab: tables, ROMs, altsound)
 
 This repo is only a working directory; it holds no code. The real work lives elsewhere (see Where things live).
-Last updated 2026-12-29.
+Last updated 2026-12-30.
 
 ## What this is
 Day-to-day care of the Faris Pin virtual pinball cab (`eric@100.88.10.29`, Tailscale `vpinball`, cmd.exe shell):
@@ -128,7 +128,7 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Foo Fighters' plunger pulls back slowly: the plunger button needs about 4 s, or use the action button.
 - For the user to judge at the cab: sound, flipper feel, that each knocker matches its side.
 - Card copies on the cab were deleted 2026-12-29 (user agreed); the originals stay in this PC's Downloads.
-- Installed: SPIKE 2 VPX app 1.0.1, VPMU 1.4.5 (user folder; tools and `patcher` in `C:\vPinball\VPMU`; survives VPX swaps). 1.4.6 exists.
+- Installed: SPIKE 2 VPX app 1.0.1, VPMU 1.4.6 (user folder; tools and `patcher` in `C:\vPinball\VPMU`; survives VPX swaps).
 - `apps/vpx109/run.cmd` plays the table named in `C:\temp\vpx109-play.txt` once, then deletes it; without that file it opens the wheel as before.
 - `lp-keys`, `lp-shotq` and `lp-rec` are tasks on the cab (key presses, quiet screenshots, screen recording). Their scripts are in the skill's `remote/`.
 - Checked on RC5 (2026-12-29): all seven show on the 10.9 wheel with wheel, playfield and backglass media; an ordinary table (Batman The Dark Knight) starts from
@@ -137,12 +137,23 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - The games to play end in `VPMU`. The original Iron Maiden and Batman 66 tables are on the wheel too. The original Godzilla and Foo Fighters (only the source for the
   conversions; needed again to redo them) were moved to `C:\vPinball\VisualPinball\SPIKE2-originals` on 2026-12-29, as the user asked.
 
+### Sound and performance pass (2026-12-30)
+- All seven measured digitally in play. Before: game sound -40.4 to -51.1 LUFS (King Kong and Godzilla quietest), Godzilla's mechanical sounds ~11 dB under the rest.
+  After: game sound -40.1 to -42.5. All at 100% speed, ~58-59 fps, no script errors; the only sound dropouts are 2-3 at boot.
+- Changed: coin-door volume King Kong 10 -> 21, Godzilla 10 -> 16, Foo Fighters +4, Batman +3, Elvira +2, Mandalorian +1, Iron Maiden as it was;
+  Godzilla's and Batman's `.vbs` (details in the skill's Sound balance section). VPX's global settings are unchanged.
+- Undo: `C:\vPinball\sound-backup-20261230\scripts` has the old scripts and `.ini` files. Its `.nv` files were copied after King Kong went to 15; the others are original.
+- Windows power plan: CPU minimum 100%, USB selective suspend off, PCIe power saving off (old plan: `C:\vPinball\power-plan-before-20261230.txt`).
+- VPMU 1.4.6 installed (backup in `%APPDATA%\VPinballX\10.9\vpmu-backup`). SPIKE 2 VPX app 1.1.0 came out 2026-12-30; the cab still has 1.0.1. It only matters for
+  launches from the app: side strips for Batman, Iron Maiden and Mandalorian. The upstream guide edits are not reviewed yet.
+- Not judged by ear yet: the user should say whether the game or the mechanics should be louder overall.
+
 ### Preview videos
 Filmed live with the skill's `cabtest.sh record "<table>"` into `Tables\medias` (`(Playfield)`/`(Backglass)` `.mp4`, 20 s of attract mode). VPX's own capture can't do
 these games (it fast-forwards the table, the game boots in real time). `ShowFPS` is back to 0.
 
 ## Open items (priority order)
-0a. SPIKE 2, user at the cab: play each game and judge sound, flipper feel and that each knocker matches its side.
+0a. SPIKE 2, user at the cab: play each game and judge the new sound balance (Godzilla and King Kong changed most), flipper feel and that each knocker matches its side.
 0b. Older preview videos (user said yes, 2026-12-29): 15 of the 18 `(Playfield) *.f4v` that VPX's own capture made on 2026-12-13 play small and sideways on the wheel.
     Being filmed again live since 19:16, about 3 min each, from the session that wrote this (it stops if someone plays or the session closes). Each old
     file moves to `C:\vPinball\VisualPinball\old-previews` once its table is filmed. **Whatever `(Playfield) *.f4v` is still in `Tables\medias` is still to do**, except Scared Stiff,

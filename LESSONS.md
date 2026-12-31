@@ -53,3 +53,11 @@
 - Amps too high forced Windows down to 4-7%. Now the amps are set with Windows at 45%, and the dial has a useful range.
 - PinVol doesn't recognize 10.9 tables: they all share its `System` level. Per-table volume belongs in 10.9 itself (Sound Settings, saved as a table override).
 - 10.9's in-game menu is easy to break from cab buttons: the plunger button resets the whole page, and "Save Globally" applies it to every table. One pass cost surround sound and the table folder. Diff `VPinballX.ini` against the last `.bak` to find what changed.
+
+## 2026-12-30: matching the sound of the seven SPIKE 2 tables
+- Measure loudness with WASAPI loopback on the 7.1 card: channels 1-2 are the game, 5-8 the table's mechanics, so one recording gives both, with the amps off if need be.
+- Godzilla's weak mechanics: I blamed its unplaced `PlaySound` calls, fixed 46 of them and gained 1 dB. The cause was the table file's own volume, saved at 20%. Re-measure after each fix.
+- A coin door left open makes a SPIKE 2 test worthless: the game cuts 48V and serves no ball, but the music still plays.
+- `pip --target` over SSH (an admin session) leaves folders the desktop user can't read; Python then reports "module has no attribute". `icacls /reset /T` fixes it.
+- Never name a script `types.py` in a folder other Python scripts run from: it hides the standard module and breaks them all.
+- The earlier session stopped before writing its handoff; its transcript in `~/.claude/projects/...` showed what it had changed.
