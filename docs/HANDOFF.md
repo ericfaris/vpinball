@@ -148,6 +148,11 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
   launches from the app: side strips for Batman, Iron Maiden and Mandalorian. The upstream guide edits are not reviewed yet.
 - Not judged by ear yet: the user should say whether the game or the mechanics should be louder overall.
 
+### Wheel filter (2026-12-30)
+- The seven SPIKE 2 tables carry the tag `SPIKE 2` (a small `.info` beside each). Filter: menu > Table > Table Navigation > by tag.
+- VPX reads maker, year, tags and favorites only from `.info`, and records plays only where that file exists. The other tables have none, so the
+  Manufacturer and Year filters are empty and last played / play count sorting only covers these seven. Offered to the user, not done: fill them from the file names.
+
 ### Preview videos
 Filmed live with the skill's `cabtest.sh record "<table>"` into `Tables\medias` (`(Playfield)`/`(Backglass)` `.mp4`, 20 s of attract mode). VPX's own capture can't do
 these games (it fast-forwards the table, the game boots in real time). `ShowFPS` is back to 0.
