@@ -61,3 +61,8 @@
 - `pip --target` over SSH (an admin session) leaves folders the desktop user can't read; Python then reports "module has no attribute". `icacls /reset /T` fixes it.
 - Never name a script `types.py` in a folder other Python scripts run from: it hides the standard module and breaks them all.
 - The earlier session stopped before writing its handoff; its transcript in `~/.claude/projects/...` showed what it had changed.
+
+## 2026-12-31: four more SPIKE 2 tables
+- Check a table's `cGameName` before the card is downloaded: JP's Deadpool runs the Pro game, and the user already had the LE card.
+- The cab's LAN address moved (.50 to .54); `cabtest.sh send` now asks the cab for it.
+- `scp` needs no extra quotes around a remote path with spaces (it uses SFTP): `'host:"C:/x y/"'` fails.

@@ -1,7 +1,7 @@
 # vpinball handoff (Faris Pin cab: tables, ROMs, altsound)
 
 This repo is only a working directory; it holds no code. The real work lives elsewhere (see Where things live).
-Last updated 2026-12-30.
+Last updated 2026-12-31.
 
 ## What this is
 Day-to-day care of the Faris Pin virtual pinball cab (`eric@100.88.10.29`, Tailscale `vpinball`, cmd.exe shell):
@@ -115,7 +115,14 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Open: whether the AC/DC video still shows on tables after the capture (unverified; user to check).
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
-## SPIKE 2 tables (2026-12-29): all 7 games installed and playing
+## SPIKE 2 tables (2026-12-31): 11 games installed and playing
+- **Added 2026-12-31:** The Beatles, Black Knight Sword of Rage LE, Star Wars LE, Dungeons and Dragons LE (all ready-made VPMU tables), each with ROM set, `.ini`, `.nix`, wheel,
+  tag `SPIKE 2`, maker/year, Free Play on, and a DOF row from `dof_rows.py`. In play: 100% speed, 58-60 fps, no script errors, 0-2 sound dropouts a minute (more while loading).
+  Game sound, LUFS (volume): Beatles -41.6 (18), Black Knight -40.7 (about 18), Star Wars -40.2 (18, unchanged), D&D -40.9 (21).
+- **Deadpool: waiting for the Pro card** (`deadpool_pro-1_16_0.Release.8G.sdcard.raw.zip`); the user has the table and the LE card, but the table runs the Pro game.
+- Downloads also holds original tables for Jaws, Guardians, Metallica, Munsters (Pro), Jurassic Park and Turtles. They need their cards and a conversion; not asked for yet.
+- Card copies are in `C:\temp\spike2\cards` on the cab (15 GB); the originals are in this PC's Downloads. Delete them once the user agrees.
+- The rest of this section is about the first seven.
 - Goal from the user: all SPIKE 2 tables set up and verified running smoothly on the cab. Method, tools and per-game table list: `spike2-tables` skill.
 - In `VisualPinball\Tables`, each `... VPMU.vpx` with `.ini` (LCD fullscreen on the backglass, PuP off) and `.nix`: Iron Maiden LE, Batman 66 LE, Elvira House of
   Horrors LE, King Kong Premium, Godzilla LE, Mandalorian LE, Foo Fighters LE. Free Play is on. `.vbs` beside Iron Maiden, Batman and Mandalorian
@@ -149,7 +156,7 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Not judged by ear yet: the user should say whether the game or the mechanics should be louder overall.
 
 ### Wheel filter (2026-12-30)
-- The seven SPIKE 2 tables carry the tag `SPIKE 2` (a small `.info` beside each). Filter: menu > Table > Table Navigation > by tag.
+- All the SPIKE 2 tables carry the tag `SPIKE 2` (a small `.info` beside each). Filter: menu > Table > Table Navigation > by tag.
 - VPX reads maker, year, tags and favorites only from `.info`, and counts plays only where that file exists. All 111 tables have one since 2026-12-30,
   with maker and year from the file name (`vpin-tables` skill, `table_info.py`; run it after installing tables). Fan-made tables have the maker `Original`.
 
