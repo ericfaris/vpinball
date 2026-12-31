@@ -121,7 +121,7 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
   Game sound, LUFS (volume): Beatles -41.6 (18), Black Knight -40.7 (about 18), Star Wars -40.2 (18, unchanged), D&D -40.9 (21).
 - **Deadpool: waiting for the Pro card** (`deadpool_pro-1_16_0.Release.8G.sdcard.raw.zip`); the user has the table and the LE card, but the table runs the Pro game.
 - Downloads also holds original tables for Jaws, Guardians, Metallica, Munsters (Pro), Jurassic Park and Turtles. They need their cards and a conversion; not asked for yet.
-- Card copies are in `C:\temp\spike2\cards` on the cab (15 GB); the originals are in this PC's Downloads. Delete them once the user agrees.
+- Card copies on the cab were deleted 2026-12-31 (user agreed); the originals are in this PC's Downloads.
 - The rest of this section is about the first seven.
 - Goal from the user: all SPIKE 2 tables set up and verified running smoothly on the cab. Method, tools and per-game table list: `spike2-tables` skill.
 - In `VisualPinball\Tables`, each `... VPMU.vpx` with `.ini` (LCD fullscreen on the backglass, PuP off) and `.nix`: Iron Maiden LE, Batman 66 LE, Elvira House of
