@@ -115,11 +115,15 @@ installing tables and their files, ROM and altsound setup, Popper cleanup. Load 
 - Open: whether the AC/DC video still shows on tables after the capture (unverified; user to check).
 - Unverified until a table is played: altcolor/serum (`VPinMAME\altcolor` has no 10.9 setting), `.info`/medias, DOF, DMD.
 
-## SPIKE 2 tables (2026-12-31): 11 games installed and playing
+## SPIKE 2 tables (2026-12-31): 11 games installed and playing, Deadpool nearly
 - **Added 2026-12-31:** The Beatles, Black Knight Sword of Rage LE, Star Wars LE, Dungeons and Dragons LE (all ready-made VPMU tables), each with ROM set, `.ini`, `.nix`, wheel,
   tag `SPIKE 2`, maker/year, Free Play on, and a DOF row from `dof_rows.py`. In play: 100% speed, 58-60 fps, no script errors, 0-2 sound dropouts a minute (more while loading).
   Game sound, LUFS (volume): Beatles -41.6 (18), Black Knight -40.7 (about 18), Star Wars -40.2 (18, unchanged), D&D -40.9 (21).
-- **Deadpool: waiting for the Pro card** (`deadpool_pro-1_16_0.Release.8G.sdcard.raw.zip`); the user has the table and the LE card, but the table runs the Pro game.
+- **Deadpool Pro: installed, not finished** (ROM set `dpool_116`, tagged, Free Play on; 100% speed, 59 fps, GPU 35%, no errors). The cab went off the network at about 01:19 on 2026-12-31
+  during its second sound measurement; cause unknown (Tailscale and LAN both gone). `why.ps1` (in `C:\temp\spike2` if it got there) prints the Windows logs around it. Read them before starting a table.
+  Left to do: find the cause; game volume (was 13 = -44.7 LUFS, five steps up sent but maybe not saved; target about -40); preview videos (`cabtest.sh record`);
+  `fpsset.ps1 0` (the frame-rate text is ON); delete the Pro card copy in `C:\temp\spike2\cards` (ask).
+- Mandalorian's two spinners pulsed the shaker (E124, E136) through `PadDOF`; muted in its `.vbs` 2026-12-31 (old copy in `C:\vPinball\sound-backup-20261230\scripts`). Not played since.
 - Downloads also holds original tables for Jaws, Guardians, Metallica, Munsters (Pro), Jurassic Park and Turtles. They need their cards and a conversion; not asked for yet.
 - Card copies on the cab were deleted 2026-12-31 (user agreed); the originals are in this PC's Downloads.
 - The rest of this section is about the first seven.

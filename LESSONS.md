@@ -66,3 +66,5 @@
 - Check a table's `cGameName` before the card is downloaded: JP's Deadpool runs the Pro game, and the user already had the LE card.
 - The cab's LAN address moved (.50 to .54); `cabtest.sh send` now asks the cab for it.
 - `scp` needs no extra quotes around a remote path with spaces (it uses SFTP): `'host:"C:/x y/"'` fails.
+- `mute_toys.py` missed events sent through `PadDOF` (the converters' wrapper) and could stop at a short label line with the row's name; both fixed with tests.
+  Grep a converted table for every way it sends DOF, not only `DOF n,`.
